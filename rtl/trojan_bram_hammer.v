@@ -22,7 +22,7 @@ module trojan_bram_hammer #(
                                          (intensity==1 && b<4) ||
                                          (intensity==2 && b<16) ||
                                          (intensity==3));
-            always `(posedge clk) begin
+            always @(posedge clk) begin
                 if(bank_enable[b]) begin
                     mem[addr] <= pattern ^ (32'h9E37_79B9 + b);
                     q <= mem[addr];
@@ -30,7 +30,7 @@ module trojan_bram_hammer #(
             end
         end
     endgenerate
-    always `(posedge clk) begin
+    always @(posedge clk) begin
         if(on) begin
             addr <= addr + 1'b1;
             pattern <= {pattern[30:0],pattern[31]} ^ 32'h0000_0001;
