@@ -2,7 +2,7 @@
 
 ## Current status
 
-The repository currently contains the eight supplied RTL modules and twelve supplied testbench files. The original controller AXI slave, T3 BRAM-hammer module, top-level custom-IP wrapper, firmware, Python host tools, XDC, and Vivado project files were referenced in the report but were not supplied as source files.
+The repository currently contains the eight supplied RTL modules and twelve supplied testbench files. The original controller AXI slave, T3 BRAM-hammer module, and top-level custom-IP wrapper were not supplied as source files; first-pass reconstructions have been added under `rtl/`. Firmware, Python host tools, XDC, and Vivado project files are still absent.
 
 Because of these missing dependencies, a complete project build is not yet reproducible from this repository alone.
 
@@ -10,7 +10,7 @@ Because of these missing dependencies, a complete project build is not yet repro
 
 The original report uses Vivado 2025.2 / xsim. A compatible Verilog-2001 simulator may also be used for the RTL portions that do not depend on Xilinx primitives.
 
-Before running a testbench, confirm that all instantiated modules are present. In particular, the controller-related testbenches instantiate `axi4_lite_slave`, which is currently absent.
+Before running a testbench, confirm that all instantiated modules are present. The reconstructed `axi4_lite_slave`, `trojan_bram_hammer`, and `ht_detect_ip` are not yet simulation-validated.
 
 ## Testbench inventory
 
@@ -33,9 +33,8 @@ These names indicate intended test coverage; they do not imply that the suite ha
 
 ## Validation checklist
 
-- [ ] Restore or reconstruct the missing AXI controller slave.
-- [ ] Restore or reconstruct the T3 BRAM-hammer payload.
-- [ ] Restore or reconstruct the top-level `ht_detect_ip` wrapper.
+- [x] Add first-pass reconstructions of the AXI controller slave, T3 BRAM-hammer payload, and top-level `ht_detect_ip` wrapper.
+- [ ] Compile and validate all reconstructed RTL against the supplied testbenches.
 - [ ] Compile all RTL with Vivado 2025.2.
 - [ ] Run each testbench and save xsim logs and waveform files.
 - [ ] Compare waveforms against the supplied presentation.
