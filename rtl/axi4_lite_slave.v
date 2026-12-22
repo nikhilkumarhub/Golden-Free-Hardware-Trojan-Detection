@@ -9,7 +9,8 @@ module axi4_lite_slave #(
     parameter TROJAN_FORCE_EN=0,
     parameter T1_GROUP_FF=512,
     parameter T3_NUM_BRAM=32,
-    parameter T2_BIT_LOG2_MIN=18
+    parameter T2_BIT_LOG2_MIN=18,
+    parameter LIMIT_LOG2_DEFAULT=28
 )(
     input wire s_axi_aclk, input wire s_axi_aresetn,
     input wire [ADDR_WIDTH-1:0] s_axi_awaddr, input wire [2:0] s_axi_awprot,
@@ -73,8 +74,8 @@ module axi4_lite_slave #(
     assign fifo_wr_data = (TROJAN_INCLUDE != 0 && t4_flip) ?
                           (wdata_q[7:0] ^ 8'h01) : wdata_q[7:0];
 
-    generate if (TROJAN_INCLUDE != 0) begin : g_trojans
-        trojan_ctrl #(.FORCE_EN(TROJAN_FORCE_EN),.T2_BIT_LOG2_MIN(T2_BIT_LOG2_MIN)) u_tctrl(
+    generate if (TROJAN_INCLUDE != 0) begin : g_trojan
+        trojan_ctrl #(.FORCE_EN(TROJAN_FORCE_EN),.T2_BIT_LOG2_MIN(T2_BIT_LOG2_MIN),.LIMIT_LOG2_DEFAULT(LIMIT_LOG2_DEFAULT)) u_tctrl(
             .clk(s_axi_aclk),.rst_n(s_axi_aresetn),.cfg(trojan_cfg),.act_mode(act_mode),
             .cnt_clear(ctrl_cnt_clear),.push(push_accept),.push_data(wdata_q[7:0]),
             .pop(pop_accept),.pop_data(fifo_rd_data),.overflow(push_reject),.level(fifo_level),
@@ -82,9 +83,9 @@ module axi4_lite_slave #(
             .intensity(intensity),.status(tstatus_int)
         );
         wire p1,p2;
-        trojan_toggle_bank #(.GROUP_FF(T1_GROUP_FF)) u_t1(.clk(s_axi_aclk),.on(t1_on),.intensity(intensity),.probe(p1));
-        trojan_toggle_bank #(.GROUP_FF(T1_GROUP_FF)) u_t2(.clk(s_axi_aclk),.on(t2_on),.intensity(intensity),.probe(p2));
-        trojan_bram_hammer #(.NUM_BRAM(T3_NUM_BRAM)) u_t3(.clk(s_axi_aclk),.on(t3_on),.intensity(intensity));
+        trojan_toggle_bank #(.GROUP_FF(T1_GROUP_FF)) u_t1_bank(.clk(s_axi_aclk),.on(t1_on),.intensity(intensity),.probe(p1));
+        trojan_toggle_bank #(.GROUP_FF(T1_GROUP_FF)) u_t2_bank(.clk(s_axi_aclk),.on(t2_on),.intensity(intensity),.probe(p2));
+        trojan_bram_hammer #(.NUM_BRAM(T3_NUM_BRAM)) u_t3_hammer(.clk(s_axi_aclk),.on(t3_on),.intensity(intensity));
         assign trojan_status=tstatus_int;
     end else begin : g_no_trojans
         assign t1_on=1'b0; assign t2_on=1'b0; assign t3_on=1'b0;
