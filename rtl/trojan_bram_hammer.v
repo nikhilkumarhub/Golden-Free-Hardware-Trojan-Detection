@@ -10,7 +10,7 @@ module trojan_bram_hammer #(
     input wire on,
     input wire [1:0] intensity
 );
-    wire active = on;
+    wire [NUM_BRAM-1:0] active = bank_enable;
     reg [9:0] addr=0;
     reg [31:0] pattern=32'hA5A5_5A5A;
     wire [NUM_BRAM-1:0] bank_enable;
