@@ -1,0 +1,28 @@
+# Vivado generated output
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+*.wcfg
+*.bit
+*.ltx
+*.xpr
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
