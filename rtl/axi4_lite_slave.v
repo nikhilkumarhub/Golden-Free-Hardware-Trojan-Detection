@@ -75,7 +75,7 @@ module axi4_lite_slave #(
                           (wdata_q[7:0] ^ 8'h01) : wdata_q[7:0];
 
     generate if (TROJAN_INCLUDE != 0) begin : g_trojan
-        trojan_ctrl #(.FORCE_EN(TROJAN_FORCE_EN),.T2_BIT_LOG2_MIN(T2_BIT_LOG2_MIN),.LIMIT_LOG2_DEFAULT(LIMIT_LOG2_DEFAULT)) u_tctrl(
+        trojan_ctrl #(.FORCE_EN(TROJAN_FORCE_EN),.T2_BIT_LOG2_MIN(T2_BIT_LOG2_MIN),.LIMIT_LOG2_DEFAULT(LIMIT_LOG2_DEFAULT)) u_ctrl(
             .clk(s_axi_aclk),.rst_n(s_axi_aresetn),.cfg(trojan_cfg),.act_mode(act_mode),
             .cnt_clear(ctrl_cnt_clear),.push(push_accept),.push_data(wdata_q[7:0]),
             .pop(pop_accept),.pop_data(fifo_rd_data),.overflow(push_reject),.level(fifo_level),
