@@ -15,9 +15,10 @@ module trojan_bram_hammer #(
     wire [NUM_BRAM-1:0] bank_enable;
     genvar b;
     generate
-        for(b=0;b<NUM_BRAM;b=b+1) begin: g_bram
+        for(b=0;b<NUM_BRAM;b=b+1) begin: blk
             (* ram_style="block", DONT_TOUCH="true" *) reg [31:0] mem [0:1023];
             reg [31:0] q;
+            wire en = bank_enable[b];
             assign bank_enable[b]=on && ((intensity==0 && b<1) ||
                                          (intensity==1 && b<4) ||
                                          (intensity==2 && b<16) ||
