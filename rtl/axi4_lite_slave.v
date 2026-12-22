@@ -57,7 +57,7 @@ module axi4_lite_slave #(
         .clk(s_axi_aclk),.rst_n(s_axi_aresetn),
         .wr_en(wr_commit),.wr_addr(awaddr_q),.wr_data(wdata_q),.wr_strb(wstrb_q),
         .push_reject(push_reject),.wr_error(rb_wr_error),
-        .rd_addr(araddr_q),.rd_data(rb_rd_data),.rd_error(rb_rd_error),.rd_is_data_out(rb_rd_is_data),
+        .rd_addr(s_axi_araddr),.rd_data(rb_rd_data),.rd_error(rb_rd_error),.rd_is_data_out(rb_rd_is_data),
         .push_req(rb_push_req),.fifo_clear(rb_fifo_clear),
         .hw_status(hw_status),.hw_data_out({24'b0,fifo_rd_data}),.hw_fifo_level(hw_fifo_level),
         .ctrl_enable(ctrl_enable),.ctrl_clear(ctrl_clear),.ctrl_cnt_clear(ctrl_cnt_clear),
