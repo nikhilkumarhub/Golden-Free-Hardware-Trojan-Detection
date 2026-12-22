@@ -40,10 +40,10 @@ The supplied RTL and testbench files are committed. However, the original source
 - Python host scripts (`detect_live.py`, `dashboard_live.py`)
 - XDC constraints and Vivado project / Tcl sources
 
-The report and presentation provide architecture diagrams, register maps, signal descriptions, and expected waveform behaviour, but those are not equivalent to the missing editable source files. No reconstructed implementation is presented as original project code.
+The report and presentation provide architecture diagrams, register maps, signal descriptions, and expected waveform behaviour. The reconstructed modules are explicitly distinguished from original supplied RTL.
 
 ## Verification status
 
-The testbenches are preserved, but a complete simulation/build has not been run from this repository snapshot. See [docs/BUILD_AND_VALIDATION.md](docs/BUILD_AND_VALIDATION.md) and [rtl/RECONSTRUCTION_STATUS.md](rtl/RECONSTRUCTION_STATUS.md).
+The supplied testbenches are preserved. The reconstructed modules have not yet been compiled or simulated in Vivado, so a complete build is not yet verified. See [docs/BUILD_AND_VALIDATION.md](docs/BUILD_AND_VALIDATION.md) and [rtl/RECONSTRUCTION_STATUS.md](rtl/RECONSTRUCTION_STATUS.md).
 
 Performance figures in the specification are quoted from the project report and have not been independently reproduced here.
