@@ -91,7 +91,7 @@ module axi4_lite_slave #(
         assign t4_flip=1'b0; assign intensity=2'b0; assign trojan_status=64'b0;
     end endgenerate
 
-    always `(posedge s_axi_aclk or negedge s_axi_aresetn) begin
+    always @(posedge s_axi_aclk or negedge s_axi_aresetn) begin
         if(!s_axi_aresetn) begin
             aw_held<=0; w_held<=0; awaddr_q<=0; wdata_q<=0; wstrb_q<=0;
             s_axi_bvalid<=0; s_axi_bresp<=OKAY;
